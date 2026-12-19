@@ -13,7 +13,8 @@
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://mayab-ai.co.il/">
 <meta property="og:locale" content="he_IL">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@300;400;600;700&family=Michroma&display=swap" rel="stylesheet">
@@ -149,8 +150,7 @@ header{position:sticky;top:0;z-index:10;background:rgba(7,11,36,.82);backdrop-fi
   background:linear-gradient(270deg,var(--sky),var(--violet));box-shadow:0 0 10px var(--violet)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.mark{white-space:nowrap;letter-spacing:-.02em;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--violet);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 0 14px rgba(139,92,246,.55),inset 0 0 10px rgba(56,189,248,.25);font-family:"Michroma";font-size:10px;direction:ltr}
-.mark b{color:var(--violet);font-weight:400}
+.mark{display:block;flex:none;width:116px;height:auto}
 .brand .latin{font-size:13px}
 .brand .latin i{font-style:normal;color:var(--violet)}
 nav ul{display:flex;gap:28px;list-style:none}
@@ -284,7 +284,8 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.2;font-weight:700;margin-bottom:
 .socials a:hover{color:var(--ink)}
 
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .brand{color:inherit}
+footer .wrap{align-items:center;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (prefers-reduced-motion:reduce){
   .brain{animation:none}
@@ -319,6 +320,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .mod.wide ul{grid-template-columns:1fr}
   .bar .btn{display:none}
   .brand .latin{font-size:12px}
+  .mark{width:104px}
   .role .latin{display:none}
   .hero{padding:20px 0 16px}
   .orbit{max-width:230px}
@@ -347,7 +349,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Maya .B. AI, לראש העמוד">
-      <span class="mark" aria-hidden="true">M<b>B</b></span>
+      <img class="mark" src="assets/logo.png" alt="" width="480" height="216">
       <span class="latin">MAYA <i>.B.</i> AI</span>
     </a>
     <nav aria-label="ניווט ראשי">
@@ -621,7 +623,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span class="latin">MAYA .B. AI</span>
+    <span class="brand"><img class="mark" src="assets/logo.png" alt="" width="480" height="216" loading="lazy"><span class="latin">MAYA .B. AI</span></span>
     <span>© 2026 מאיה ברכה · מערכות AI מותאמות לעסקים</span>
   </div>
 </footer>
