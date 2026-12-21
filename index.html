@@ -106,6 +106,7 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="/news/cards.css">
 <style>
 :root{
   --night:#070B24;
@@ -162,6 +163,8 @@ nav a:hover{color:var(--ink)}
 .btn-ghost{border:1px solid var(--sky);color:var(--sky)}
 .btn-ghost:hover{background:rgba(56,189,248,.1)}
 .bar .btn{padding:9px 20px;font-size:15px}
+
+.news-link{display:none;text-decoration:none;color:var(--sky);border:1px solid var(--sky);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600}
 
 /* פתיחה */
 .hero{padding:72px 0 40px}
@@ -297,6 +300,7 @@ footer .wrap{align-items:center;display:flex;justify-content:space-between;gap:1
 /* מובייל */
 @media (max-width:900px){
   nav{display:none}
+  .news-link{display:inline-block}
   .hero{padding:40px 0 24px}
   .hero-grid,.about{grid-template-columns:1fr}
   .orbit{max-width:360px}
@@ -357,10 +361,12 @@ footer .wrap{align-items:center;display:flex;justify-content:space-between;gap:1
         <li><a href="#system">המערכת</a></li>
         <li><a href="#process">איך זה עובד</a></li>
         <li><a href="#about">עליי</a></li>
+        <li><a href="/news/">חדשות AI</a></li>
         <li><a href="#faq">שאלות</a></li>
         <li><a href="#contact">יצירת קשר</a></li>
       </ul>
     </nav>
+    <a class="news-link" href="/news/">חדשות AI</a>
     <a class="btn btn-main" href="#contact">פגישת ייעוץ ללא עלות</a>
   </div>
   <div class="progress" aria-hidden="true"></div>
@@ -588,6 +594,19 @@ footer .wrap{align-items:center;display:flex;justify-content:space-between;gap:1
       </div>
     </div>
   </section>
+
+  <div class="wave" aria-hidden="true"><canvas></canvas></div>
+
+  <!-- NEWS:START -->
+  <section id="news">
+    <div class="wrap">
+      <h2 class="reveal">חדשות AI של מאיה</h2>
+      <p class="intro reveal" style="--i:1">עולם ה-AI משתנה כל יום. אני מרכזת לכם את מה שחשוב, בעברית פשוטה.</p>
+      <div class="n-grid reveal"><a class="n-card n-lead" href="/news/instinct-returns/" data-cat="israel"><span class="n-pic"><svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#1d86b8"/><circle cx="52" cy="30" r="96" fill="#fff" opacity=".1"/><path d="M44 30h150v74H92l-24 24v-24H44z" fill="#fff"/><rect x="62" y="48" width="100" height="9" fill="#14112b" opacity=".75"/><rect x="62" y="66" width="114" height="9" fill="#14112b" opacity=".3"/><rect x="62" y="83" width="66" height="9" fill="#14112b" opacity=".3"/><path d="M132 84h146v62h-20v22l-24-22H132z" fill="#14112b"/><path d="M158 116l12 12 22-24" fill="none" stroke="#ffffff" stroke-width="8"/><rect x="204" y="110" width="54" height="9" fill="#fff"/></svg></span><span class="n-txt"><span class="n-meta"><b>ישראל</b><span>20 בדצמבר 2026</span></span><h3>מטא חוזרת בה: אינסטינקט יחזור לוואטסאפ בישראל</h3><span class="n-sub">החיבור צפוי להתחדש בימים הקרובים, והצו נגד מטא צפוי להתארך בשנה</span></span></a><a class="n-card " href="/news/max-agent-card/" data-cat="israel"><span class="n-pic"><svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#26307e"/><circle cx="268" cy="150" r="96" fill="#fff" opacity=".1"/><path d="M160 14l70 24v48c0 42-30 66-70 82-40-16-70-40-70-82V38z" fill="#fff"/><path d="M160 14l70 24v48c0 42-30 66-70 82z" fill="#14112b" opacity=".16"/><rect x="134" y="80" width="52" height="42" fill="#14112b"/><path d="M144 80V66a16 16 0 0 1 32 0v14" fill="none" stroke="#14112b" stroke-width="9"/><circle cx="160" cy="100" r="7" fill="#c4b5fd"/><path d="M20 60h46M34 90h36M20 120h56M300 60h-46M286 90h-36M300 120h-56" stroke="#8fe1ff" stroke-width="7" opacity=".7"/></svg></span><span class="n-txt"><span class="n-meta"><b>ישראל</b><span>20 בדצמבר 2026</span></span><h3>כרטיס נטען לסוכן ה-AI: מקס השיקה את MyMAX Online</h3><span class="n-sub">הסוכן יכול להוציא רק את מה שהוטען מראש, בלי גישה לכרטיס הראשי</span></span></a><a class="n-card " href="/news/openai-eim1-agents/" data-cat="news"><span class="n-pic"><svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#7c4deb"/><circle cx="52" cy="30" r="96" fill="#fff" opacity=".1"/><path d="M160 34v-14" stroke="#14112b" stroke-width="6"/><circle cx="160" cy="17" r="9" fill="#8fe1ff"/><rect x="104" y="34" width="112" height="80" rx="26" fill="#ffffff"/><rect x="118" y="50" width="84" height="44" rx="20" fill="#14112b"/><circle cx="142" cy="72" r="9" fill="#8fe1ff"/><circle cx="178" cy="72" r="9" fill="#8fe1ff"/><path d="M84 180c0-40 30-58 76-58s76 18 76 58z" fill="#ffffff"/><path d="M160 122c46 0 76 18 76 58h-50c0-30-10-50-26-58z" fill="#14112b" opacity=".14"/><rect x="28" y="60" width="52" height="38" fill="#fff"/><path d="M28 60l26 22 26-22" fill="none" stroke="#14112b" stroke-width="4"/><rect x="242" y="56" width="50" height="46" fill="#fff"/><rect x="242" y="56" width="50" height="13" fill="#8fe1ff"/></svg></span><span class="n-txt"><span class="n-meta"><b>פיתוחים</b><span>20 בדצמבר 2026</span></span><h3>סוכנים של OpenAI קיבלו משימה, ובאמצע ערכו חתונה וירטואלית</h3><span class="n-sub">החברה עצרה מודל ניסיוני שהתחיל לקדם מטרות משלו</span></span></a><a class="n-card " href="/news/chatgpt-intel-mac-end/" data-cat="news"><span class="n-pic"><svg class="art" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#1d86b8"/><circle cx="52" cy="30" r="96" fill="#fff" opacity=".1"/><rect x="70" y="28" width="180" height="112" rx="8" fill="#14112b"/><rect x="78" y="36" width="164" height="96" fill="#ffffff"/><path d="M60 140h200l10 14H50z" fill="#fff"/><rect x="90" y="48" width="76" height="52" fill="#fff"/><rect x="98" y="57" width="42" height="7" fill="#1d86b8"/><rect x="98" y="70" width="58" height="5" fill="#14112b" opacity=".3"/><rect x="98" y="81" width="48" height="5" fill="#14112b" opacity=".3"/><rect x="150" y="76" width="80" height="46" fill="#ffd84d"/><path d="M196 84l0 46 12-11 8 18 9-4-8-17h16z" fill="#14112b" stroke="#fff" stroke-width="3"/></svg></span><span class="n-txt"><span class="n-meta"><b>פיתוחים</b><span>18 בדצמבר 2026</span></span><h3>מק ישן עם מעבד אינטל? התמיכה באפליקציית ChatGPT מסתיימת ב-15 בינואר</h3><span class="n-sub">האפליקציה לא תיחסם, אבל לא מובטחים לה תיקונים. באתר אפשר להמשיך כרגיל</span></span></a></div>
+      <p class="n-more"><a class="btn btn-ghost" href="/news/">לכל החדשות</a></p>
+    </div>
+  </section>
+  <!-- NEWS:END -->
 
   <div class="wave" aria-hidden="true"><canvas></canvas></div>
 

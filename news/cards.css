@@ -1,0 +1,25 @@
+/* כרטיסי ידיעות: משותף לעמוד הבית ולמדור החדשות */
+.n-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.n-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border-radius:22px;overflow:hidden;border:1px solid var(--line);background:rgba(14,20,56,.92);transition:border-color .2s,box-shadow .2s}
+.n-card:hover{border-color:var(--sky);box-shadow:0 0 24px rgba(56,189,248,.2)}
+.n-card[hidden]{display:none}
+.n-pic{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;flex:none}
+.n-pic .art{position:absolute;inset:0;width:100%;height:100%}
+.n-txt{display:flex;flex-direction:column;gap:8px;padding:18px 20px 22px}
+.n-card h2,.n-card h3{font-size:20px;line-height:1.35;font-weight:700;margin:0;letter-spacing:0;text-wrap:pretty}
+.n-sub{color:var(--mute);font-size:16px;line-height:1.5}
+.n-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--mute)}
+.n-meta b{color:var(--sky);font-weight:600}
+.n-lead{grid-column:1/-1;flex-direction:row;align-items:center}
+.n-lead .n-pic{width:46%;align-self:stretch;min-height:270px}
+.n-lead .n-txt{padding:28px 32px}
+.n-lead h2,.n-lead h3{font-size:clamp(24px,2.8vw,34px);line-height:1.25}
+.n-lead .n-sub{font-size:18px}
+.n-more{text-align:center;margin-top:32px}
+@media (max-width:900px){.n-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .n-grid{grid-template-columns:1fr;gap:14px}
+  .n-lead{flex-direction:column;align-items:stretch}
+  .n-lead .n-pic{width:100%;min-height:0}
+  .n-lead .n-txt{padding:18px 20px 22px}
+}
