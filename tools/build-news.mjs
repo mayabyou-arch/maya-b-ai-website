@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { art } from './art.mjs';
+import { art as drawing } from './art.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://mayab-ai.co.il';
@@ -13,6 +13,11 @@ const NAME = 'חדשות AI של מאיה';
 const CATS = { tools: 'כלים חדשים', tips: 'טיפים ומדריכים', news: 'פיתוחים', israel: 'ישראל', opps: 'הזדמנויות' };
 const file = p => path.join(ROOT, p);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// תמונה לידיעה: news/img/<id>.webp, ואם אין, תמונה לפי נושא מתוך news/img/topics/<art>-N.webp. בלי שתיהן מוצג איור
+const topic = new Map();
+const img = x => fs.existsSync(file(`news/img/${x.id}.webp`)) ? `/news/img/${x.id}.webp` : topic.get(x.id) || '';
+const art = (x, eager) => img(x) ? `<img class="art" src="${img(x)}" alt="" width="1280" height="720"${eager ? '' : ' loading="lazy"'}>` : drawing(x);
+const ogImg = x => SITE + (x && img(x) || '/assets/maya.jpg');
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const heDate = (s, o = { day: 'numeric', month: 'long', year: 'numeric' }) => new Date(s.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('he-IL', { timeZone: 'UTC', ...o });
 
@@ -20,6 +25,14 @@ const heDate = (s, o = { day: 'numeric', month: 'long', year: 'numeric' }) => ne
 const data = JSON.parse(fs.readFileSync(file('news/news.json'), 'utf8'));
 const info = data.find(x => x.id === '_meta') || {};
 const items = data.filter(x => x.id !== '_meta');
+// תמונות הנושא מתחלפות לפי סדר, מהידיעה הישנה לחדשה, כדי שידיעות סמוכות לא יקבלו אותה תמונה
+const turn = {};
+for (const x of [...items].sort((a, b) => (a.t || a.date).localeCompare(b.t || b.date))) {
+  if (fs.existsSync(file(`news/img/${x.id}.webp`))) continue;
+  let n = 0;
+  while (fs.existsSync(file(`news/img/topics/${x.art}-${n + 1}.webp`))) n++;
+  if (n) topic.set(x.id, `/news/img/topics/${x.art}-${(turn[x.art] = (turn[x.art] ?? -1) + 1) % n + 1}.webp`);
+}
 const ids = new Set();
 for (const x of items) {
   const bad = m => { throw new Error(`ידיעה ${x.id}: ${m}`); };
@@ -49,7 +62,7 @@ const words = x => {
 };
 const card = (x, cls = '', h = 'h3', find = false) => `<a class="n-card ${cls}" href="${url(x)}" data-cat="${x.cat}"${x.deadline ? ` data-end="${x.deadline}"` : ''}${find ? ` data-s="${esc(words(x))}"` : ''}><span class="n-pic">${art(x)}</span><span class="n-txt">${meta(x).replace(/^<p/, '<span').replace(/p>$/, 'span>')}<${h}>${esc(x.title)}</${h}><span class="n-sub">${esc(x.sub)}</span></span></a>`;
 
-const page = ({ title, desc, canon, type = 'website', extra = '', body, script = '' }) => `<!doctype html>
+const page = ({ title, desc, canon, image = ogImg(), type = 'website', extra = '', body, script = '' }) => `<!doctype html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -61,7 +74,7 @@ const page = ({ title, desc, canon, type = 'website', extra = '', body, script =
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${canon}">
 <meta property="og:type" content="${type}">
-<meta property="og:image" content="${SITE}/assets/maya.jpg">
+<meta property="og:image" content="${image}">
 <meta property="og:locale" content="he_IL">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -122,20 +135,20 @@ ${rest.map(x => card(x, '', 'h2', true)).join('\n')}
 }));
 
 // דף לכל ידיעה; ידיעות שירדו מהמאגר נמחקות
-for (const d of fs.readdirSync(file('news'), { withFileTypes: true })) if (d.isDirectory() && !ids.has(d.name)) fs.rmSync(file('news/' + d.name), { recursive: true });
+for (const d of fs.readdirSync(file('news'), { withFileTypes: true })) if (d.isDirectory() && d.name !== 'img' && !ids.has(d.name)) fs.rmSync(file('news/' + d.name), { recursive: true });
 for (const x of items) {
   const more = items.filter(y => y !== x && y.cat === x.cat && live(y)).slice(0, 3);
   const full = SITE + url(x);
   fs.mkdirSync(file('news/' + x.id), { recursive: true });
   fs.writeFileSync(file(`news/${x.id}/index.html`), page({
-    title: `${x.title} | ${NAME}`, desc: x.sub, canon: url(x), type: 'article',
-    extra: ld({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: x.title, description: x.sub, datePublished: x.t || x.date, inLanguage: 'he', mainEntityOfPage: full, image: `${SITE}/assets/maya.jpg`, isBasedOn: x.src.map(s => s[1]), author: { '@type': 'Organization', name: 'Maya .B. AI', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Maya .B. AI', url: SITE + '/' } }),
+    title: `${x.title} | ${NAME}`, desc: x.sub, canon: url(x), type: 'article', image: ogImg(x),
+    extra: ld({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: x.title, description: x.sub, datePublished: x.t || x.date, inLanguage: 'he', mainEntityOfPage: full, image: ogImg(x), isBasedOn: x.src.map(s => s[1]), author: { '@type': 'Organization', name: 'Maya .B. AI', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Maya .B. AI', url: SITE + '/' } }),
     body: `<article class="wrap n-art">
   <p><a class="n-back" href="/news/#${x.cat}">חזרה ל${CATS[x.cat]}</a></p>
   <h1>${esc(x.title)}</h1>
   <p class="n-lede">${esc(x.sub)}</p>
   ${meta({ ...x, deadline: null })}
-  <div class="n-pic">${art(x)}</div>
+  <div class="n-pic">${art(x, true)}</div>
   ${x.body.map(p => `<p>${esc(p)}</p>`).join('\n  ')}
   ${x.steps ? `<h2>איך עושים את זה</h2><ol>${x.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>` : ''}
   ${x.deadline ? `<div class="n-box"><h2>התאריך האחרון</h2><p>${heDate(x.deadline, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p></div>` : ''}

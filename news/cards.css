@@ -4,7 +4,7 @@
 .n-card:hover{border-color:var(--sky);box-shadow:0 0 24px rgba(56,189,248,.2)}
 .n-card[hidden]{display:none}
 .n-pic{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;flex:none}
-.n-pic .art{position:absolute;inset:0;width:100%;height:100%}
+.n-pic .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .n-txt{display:flex;flex-direction:column;gap:8px;padding:18px 20px 22px}
 .n-card h2,.n-card h3{font-size:20px;line-height:1.35;font-weight:700;margin:0;letter-spacing:0;text-wrap:pretty}
 .n-sub{color:var(--mute);font-size:16px;line-height:1.5}
