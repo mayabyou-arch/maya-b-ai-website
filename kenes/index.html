@@ -76,12 +76,12 @@ footer{background:var(--brown);color:#FFE6B8;padding:30px 0 34px;text-align:cent
 </ol></div></section>
 <section class="reg" id="register"><div class="in">
 <div><h2>שומרים לך מקום?</h2><p class="price"><span dir="ltr">₪120</span></p>
-<ul><li><b>תשלום</b>בביט או במקום, ביום הכנס. בדף הזה לא מוסרים פרטי אשראי.</li><li><b>מתי</b>יום שני, 11.1.2027, 10:00 עד 13:00</li><li><b>איפה</b>בית הצעירים, צפון תל אביב. יש חניה.</li><li><b>מקומות</b>מספר המקומות מוגבל.</li></ul></div>
+<ul><li><b>תשלום</b>בביט. בדף הזה לא מוסרים פרטי אשראי.</li><li><b>מתי</b>יום שני, 11.1.2027, 10:00 עד 13:00</li><li><b>איפה</b>בית הצעירים, צפון תל אביב. יש חניה.</li><li><b>מקומות</b>מספר המקומות מוגבל.</li></ul></div>
 <div><form id="f" novalidate>
 <label>שם מלא<input type="text" name="name" autocomplete="name" maxlength="60" required></label>
 <label>טלפון נייד<input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
 <label>במה העסק שלך עוסק?<input type="text" name="biz" maxlength="120" required></label>
-<fieldset><legend>איך נוח לך לשלם?</legend><div class="opt"><label><input type="radio" name="pay" value="ביט" checked>בביט</label><label><input type="radio" name="pay" value="במקום">במקום</label></div></fieldset>
+<input type="hidden" name="pay" value="ביט"><p class="small" style="margin:0 0 18px">התשלום בביט. הפרטים לתשלום יישלחו אלייך אחרי ההרשמה.</p>
 <div class="hp" aria-hidden="true"><label>לא למלא<input type="text" name="site" tabindex="-1" autocomplete="off"></label></div>
 <button class="btn" type="submit">להרשמה לכנס</button><p class="err" role="alert"></p>
 <p class="small">הפרטים עוברים לצוות הכנס ומשמשים רק להרשמה לכנס הזה.</p></form>
@@ -109,7 +109,7 @@ f.addEventListener('submit', async e => {
   if (!saved) { err.textContent = 'ההרשמה לא נשמרה. אפשר לנסות שוב בעוד רגע.'; return; }
   const box = $('#d');
   box.querySelector('h3').textContent = 'ההרשמה התקבלה!';
-  box.querySelector('p').textContent = 'תודה, ' + d.name + '. אורטל או יובל יחזרו אלייך עם כל הפרטים של הכנס' + (d.pay === 'ביט' ? ' ועם הפרטים לתשלום בביט.' : '. התשלום במקום, ביום הכנס.');
+  box.querySelector('p').textContent = 'תודה, ' + d.name + '. אורטל או יובל יחזרו אלייך עם כל הפרטים של הכנס' + ' ועם הפרטים לתשלום בביט.';
   f.hidden = true; box.hidden = false; box.focus(); box.scrollIntoView({ block: 'center' });
 });
 new IntersectionObserver(x => $('.bar').classList.toggle('off', x[0].isIntersecting)).observe($('#register'));
