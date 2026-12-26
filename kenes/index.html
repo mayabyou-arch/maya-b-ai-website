@@ -22,7 +22,8 @@ h1,h2,.num{font-family:'Frank Ruhl Libre',serif}img{max-width:100%;display:block
 .btn:hover{transform:translateY(-2px)}:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
 header{position:relative;background:radial-gradient(ellipse 90% 100% at 50% 35%,#FFF9F4 0,#FEF1E8 45%,#F8DCC8 85%,#EFC7A6 115%);overflow:hidden}
 #w{position:absolute;inset:0;width:100%;height:100%}
-.hero{display:grid;gap:34px;padding:44px 0 56px}
+.hero{display:grid;gap:34px;padding:32px 0 56px}
+.lead{border-right:4px solid var(--gold);padding-right:16px;margin-bottom:26px}.lead p{font:900 clamp(29px,8.2vw,40px)/1.12 'Frank Ruhl Libre',serif;color:var(--rust)}.lead span{display:block;font-weight:700;font-size:20px;margin-top:6px}
 .hosts{font-weight:800;font-size:20px}.hosts i{font:500 22px 'Frank Ruhl Libre';color:#B9571B;margin:0 6px}
 h1{font-weight:900;font-size:clamp(54px,15.5vw,104px);line-height:.98;letter-spacing:-.02em;margin:6px 0 14px;padding-bottom:6px}
 .sub{font-size:20px;font-weight:600;max-width:26em}
@@ -56,6 +57,7 @@ footer{background:var(--brown);color:#FFE6B8;padding:30px 0 34px;text-align:cent
 <body>
 <header><svg id="w" viewBox="0 0 1080 900" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="in hero"><div>
+<div class="lead"><p>בואי להיכנס ל-<bdi>2027</bdi><br>עם שינוי לך ולעסק שלך</p><span>ולקחת את העסק שלך לשלב הבא</span></div>
 <p class="hosts">אורטל פיקארד<i>&amp;</i>יובל יעקב מזמינות אותך</p>
 <h1 class="metal">לכנס נשות עסקים</h1>
 <p class="sub">יום של השראה, התפתחות וחיבורים לחיזוק העסק והדרך האישית שלך</p>
@@ -74,7 +76,7 @@ footer{background:var(--brown);color:#FFE6B8;padding:30px 0 34px;text-align:cent
 </ol></div></section>
 <section class="reg" id="register"><div class="in">
 <div><h2>שומרים לך מקום?</h2><p class="price"><span dir="ltr">₪120</span></p>
-<ul><li><b>תשלום</b>בביט או במקום, ביום הכנס. בדף הזה לא מוסרים פרטי אשראי.</li><li><b>מתי</b>יום שני, 11.1.2027, 10:00 עד 13:00</li><li><b>איפה</b>בית הצעירים, צפון תל אביב. יש חניה.</li><li><b>מקומות</b>המפגש קטן ומספר המקומות מוגבל.</li></ul></div>
+<ul><li><b>תשלום</b>בביט או במקום, ביום הכנס. בדף הזה לא מוסרים פרטי אשראי.</li><li><b>מתי</b>יום שני, 11.1.2027, 10:00 עד 13:00</li><li><b>איפה</b>בית הצעירים, צפון תל אביב. יש חניה.</li><li><b>מקומות</b>מספר המקומות מוגבל.</li></ul></div>
 <div><form id="f" novalidate>
 <label>שם מלא<input type="text" name="name" autocomplete="name" maxlength="60" required></label>
 <label>טלפון נייד<input type="tel" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
