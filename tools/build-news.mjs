@@ -5,11 +5,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { art as drawing } from './art.mjs';
+import { wordmark } from './wordmark.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://mayab-ai.co.il';
 const APP = 'https://muse.ai/s/khdshvt-ai-shl-m-yh-tsybvry-qxv7exkxfxuzxcxsxe/Ueu80WQ1UUOSQwPBwbA_WvJCpZUxjhVfBBDMyrDkSAA';
-const NAME = 'חדשות AI של מאיה';
+const NAME = 'מAIה';
 const CATS = { tools: 'כלים חדשים', tips: 'טיפים ומדריכים', news: 'פיתוחים', israel: 'ישראל', opps: 'הזדמנויות' };
 const file = p => path.join(ROOT, p);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -112,12 +113,12 @@ const updText = `${upd.toLocaleDateString('he-IL', { day: 'numeric', month: 'lon
 const opps = items.filter(x => x.cat === 'opps' && live(x)).sort((a, b) => (a.deadline || '9').localeCompare(b.deadline || '9'));
 const rest = [...stream.filter(x => x !== lead), ...opps];
 fs.writeFileSync(file('news/index.html'), page({
-  title: `${NAME} | כלים, טיפים ועדכונים בעברית`,
+  title: `${NAME} | חדשות AI בעברית: כלים, טיפים ועדכונים`,
   desc: 'מה חדש ב-AI, בעברית פשוטה: כלים חדשים, טיפים שאפשר ליישם, הזדמנויות וחדשות מישראל. לכל ידיעה יש קישור למקור.',
   canon: '/news/',
-  extra: ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: NAME, url: `${SITE}/news/`, inLanguage: 'he', dateModified: info.updated, publisher: { '@type': 'Organization', name: 'Maya .B. AI', url: SITE + '/' } }),
+  extra: ld({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: NAME, alternateName: 'חדשות AI של מאיה', url: `${SITE}/news/`, inLanguage: 'he', dateModified: info.updated, publisher: { '@type': 'Organization', name: 'Maya .B. AI', url: SITE + '/' } }),
   body: `<div class="wrap">
-  <div class="n-head"><div><h1>${NAME}</h1><p>מה חדש ב-AI, בעברית פשוטה, ומה אפשר לעשות עם זה בעסק.</p></div><p class="n-upd">עודכן: ${updText}</p></div>
+  <div class="n-head"><div><h1>${wordmark}</h1><p>חדשות AI בעברית פשוטה, ומה אפשר לעשות עם זה בעסק.</p></div><p class="n-upd">עודכן: ${updText}</p></div>
   <div class="n-tools">
     <div class="n-tabs" role="group" aria-label="סינון לפי מדור"><button type="button" data-f="" aria-pressed="true">הכל</button>${Object.entries(CATS).map(([k, v]) => `<button type="button" data-f="${k}" aria-pressed="false">${v}</button>`).join('')}</div>
     <input id="q" type="search" placeholder="חיפוש כלי, חברה או נושא" aria-label="חיפוש בחדשות">
@@ -141,7 +142,7 @@ for (const x of items) {
   const full = SITE + url(x);
   fs.mkdirSync(file('news/' + x.id), { recursive: true });
   fs.writeFileSync(file(`news/${x.id}/index.html`), page({
-    title: `${x.title} | ${NAME}`, desc: x.sub, canon: url(x), type: 'article', image: ogImg(x),
+    title: `${x.title} | ${NAME}, חדשות AI`, desc: x.sub, canon: url(x), type: 'article', image: ogImg(x),
     extra: ld({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: x.title, description: x.sub, datePublished: x.t || x.date, inLanguage: 'he', mainEntityOfPage: full, image: ogImg(x), isBasedOn: x.src.map(s => s[1]), author: { '@type': 'Organization', name: 'Maya .B. AI', url: SITE + '/' }, publisher: { '@type': 'Organization', name: 'Maya .B. AI', url: SITE + '/' } }),
     body: `<article class="wrap n-art">
   <p><a class="n-back" href="/news/#${x.cat}">חזרה ל${CATS[x.cat]}</a></p>
@@ -171,8 +172,8 @@ if (!re.test(home)) throw new Error('חסרים סימוני NEWS בעמוד ה�
 const block = `
   <section id="news">
     <div class="wrap">
-      <h2 class="reveal">${NAME}</h2>
-      <p class="intro reveal" style="--i:1">עולם ה-AI משתנה כל יום. אני מרכזת לכם את מה שחשוב, בעברית פשוטה.</p>
+      <h2 class="reveal">${wordmark}</h2>
+      <p class="intro reveal" style="--i:1">עולם ה-AI משתנה כל יום. אני מרכזת לכם את החדשות החשובות, בעברית פשוטה.</p>
       <div class="n-grid reveal">${card(lead, 'n-lead')}${three.map(x => card(x)).join('')}</div>
       <p class="n-more"><a class="btn btn-ghost" href="/news/">לכל החדשות</a></p>
     </div>

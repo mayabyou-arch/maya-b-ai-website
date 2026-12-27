@@ -23,3 +23,7 @@
   .n-lead .n-pic{width:100%;min-height:0}
   .n-lead .n-txt{padding:18px 20px 22px}
 }
+/* הכיתוב המעוצב מAIה */
+.wm{display:block;height:clamp(104px,11vw,146px);width:auto;max-width:100%;overflow:visible}
+h1 .wm{margin-bottom:14px}
+h2 .wm{height:clamp(92px,9vw,120px)}
