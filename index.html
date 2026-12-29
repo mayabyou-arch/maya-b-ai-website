@@ -171,6 +171,11 @@ nav a:hover{color:var(--ink)}
 .news-link{display:none;text-decoration:none;color:var(--sky);border:1px solid var(--sky);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600}
 
 /* פתיחה */
+.event{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 22px;padding:13px 20px;text-decoration:none;color:var(--ink);font-size:17px;line-height:1.4;background:linear-gradient(90deg,rgba(56,189,248,.16),rgba(139,92,246,.3));border-bottom:1px solid var(--line)}
+.event[hidden]{display:none}
+.event b{font-weight:700}
+.event .go{border:1px solid var(--sky);color:var(--sky);border-radius:999px;padding:4px 18px;font-weight:600;white-space:nowrap}
+.event:hover .go{background:rgba(56,189,248,.12)}
 .hero{padding:72px 0 40px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .role{color:var(--sky);font-size:17px;margin-bottom:14px}
@@ -377,6 +382,9 @@ footer .wrap{align-items:center;display:flex;justify-content:space-between;gap:1
 </header>
 
 <main id="top">
+  <!-- EVENT: hides itself when the conference ends -->
+  <a class="event" id="event" href="/kenes/"><span><b>כנס נשות עסקים, יום שני 11.1, צפון תל אביב.</b> אני מרצה שם על AI בעולם העסקי.</span><span class="go">להרשמה לכנס</span></a>
+  <script>if(Date.now()>Date.parse('2027-01-11T13:00:00+02:00'))document.getElementById('event').hidden=true</script>
 
     <section class="hero">
     <div class="wrap hero-grid">
